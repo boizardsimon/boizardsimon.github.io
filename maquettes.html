@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette éclairée — Simon Boizard</title>
+<meta name="description" content="Portfolio de Simon Boizard, étudiant en BUT GEII à l'IUT de Rennes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#F5EFE4}
+  body{color:#2A1A1C;font-family:Manrope,system-ui,sans-serif}
+  a{color:#6B1E2E}
+  h1,h2,h3,p{margin:0}
+  .wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px}
+  .serif{font-family:Fraunces,serif}
+  .mono{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  .label{color:#6B1E2E}
+  .muted{color:#5A4744}
+  .row{display:flex;flex-wrap:wrap}
+  h1.big{font-family:Fraunces,serif;font-weight:400;font-size:88px;line-height:.98;letter-spacing:-.02em}
+  h1.big em{color:#6B1E2E;font-weight:300}
+  h2.sec{font-family:Fraunces,serif;font-weight:400;font-size:44px;line-height:1.1}
+  .lead{max-width:760px;font-size:20px;line-height:1.6;color:#5A4744}
+  .crumb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14px;font-weight:600}
+  .crumb a{text-decoration:none}
+  .crumb span{color:#8A6F68}
+  .ph{background:repeating-linear-gradient(135deg,#EADFCC 0 10px,#E4D7C1 10px 20px);display:flex;align-items:center;justify-content:center;color:#8A6F68;font-family:'JetBrains Mono',monospace;font-size:13px;text-align:center;padding:16px;background-size:cover;background-position:center}
+  .ph.has-photo{font-size:0}
+  .ph.contain{background-size:contain;background-repeat:no-repeat;background-color:#FBF7F0}
+  .facts{display:flex;flex-wrap:wrap;border-top:1px solid #D8C8B0;border-bottom:1px solid #D8C8B0}
+  .fact{flex:1 1 200px;padding:20px 24px;border-left:1px solid #D8C8B0;display:flex;flex-direction:column;gap:6px}
+  .fact:first-child{border-left:0;padding-left:0}
+  .fact b{font-family:Fraunces,serif;font-weight:400;font-size:22px}
+  .step{display:flex;gap:28px;padding:28px 0;border-top:1px solid #D8C8B0}
+  .step:last-child{border-bottom:1px solid #D8C8B0}
+  .step .n{font-family:Fraunces,serif;font-style:italic;font-size:40px;color:#6B1E2E;line-height:1;flex:0 0 56px}
+  .step h3{font-family:Fraunces,serif;font-weight:500;font-size:24px;margin-bottom:8px}
+  .step p{font-size:16px;line-height:1.6;color:#5A4744}
+  .pill{font-size:14px;padding:10px 16px;border-radius:999px;border:1px solid #C98E96}
+  .chip{font-size:13px;padding:7px 13px;border-radius:999px;background:#F0E4D3;color:#6B1E2E;font-weight:600}
+  .card{text-decoration:none;color:#2A1A1C;background:#FBF7F0;border:1px solid #E2D5C1;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  
+  .card .body{padding:28px;display:flex;flex-direction:column;gap:12px}
+  .card h3{font-family:Fraunces,serif;font-weight:500;font-size:28px}
+  .card p{font-size:15px;line-height:1.6;color:#5A4744}
+  .card .go{font-weight:600;color:#6B1E2E;display:flex;align-items:center;gap:8px;margin-top:4px}
+  .panel{background:#FBF7F0;border:1px solid #E2D5C1;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:16px}
+  .panel h3{font-family:Fraunces,serif;font-weight:500;font-size:26px}
+  .panel p{font-size:16px;line-height:1.65;color:#5A4744}
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:#6B1E2E;color:#F5EFE4;padding:16px 28px;border-radius:999px;font-weight:600;font-size:16px;transition:background .2s}
+  .btn:hover{background:#3A0F18;color:#F5EFE4}
+  .btn-line{background:transparent;border:1.5px solid #6B1E2E;color:#6B1E2E;padding:14.5px 26px}
+  .btn-line:hover{background:#6B1E2E;color:#F5EFE4}
+  .pager a{text-decoration:none}
+  @media (max-width:700px){ h1.big{font-size:56px} h2.sec{font-size:34px} .fact{border-left:0;padding-left:0} .panel{padding:28px} }
+</style>
+<style>
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(245,239,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid #E2D5C1}
+  .navrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#2A1A1C;font-size:20px}
+  .mono-logo{width:40px;height:40px;border-radius:50%;background:#6B1E2E;color:#F5EFE4;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-style:italic;font-size:17px}
+  .links{display:flex;gap:6px;flex-wrap:wrap}
+  .links a,.burger nav a{text-decoration:none;color:#2A1A1C;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px}
+  .links a:hover,.burger nav a:hover{background:#F0E4D3;color:#6B1E2E}
+  .links a[aria-current],.burger nav a[aria-current]{background:#6B1E2E;color:#F5EFE4}
+  .burger{display:none;position:relative}
+  .burger summary{list-style:none;cursor:pointer;width:46px;height:46px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:#F0E4D3}
+  .burger summary::-webkit-details-marker{display:none}
+  .burger summary span{width:20px;height:2px;background:#6B1E2E;border-radius:2px}
+  .burger nav{position:absolute;right:0;top:54px;background:#FBF7F0;border:1px solid #E2D5C1;border-radius:18px;padding:10px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 18px 40px -18px rgba(58,15,24,.35)}
+  a.card{text-decoration:none}
+  .card .go{font-weight:600;color:#6B1E2E;display:flex;align-items:center;gap:8px;margin-top:4px}
+  .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;color:#6B1E2E}
+  @media(max-width:900px){.links{display:none}.burger{display:block}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap navrow">
+    <a class="brand" href="index.html"><span class="mono-logo">SB</span><span class="serif">Simon Boizard</span></a>
+    <nav class="links" aria-label="Menu principal"><a href="index.html">Accueil</a><a href="cv.html">Mon CV</a><a href="concevoir.html">Concevoir</a><a href="verifier.html">Vérifier</a><a href="projet-but-1.html">Projet BUT 1</a><a href="projets.html" aria-current="page">Projets perso</a></nav>
+    <details class="burger"><summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary><nav aria-label="Menu mobile"><a href="index.html">Accueil</a><a href="cv.html">Mon CV</a><a href="concevoir.html">Concevoir</a><a href="verifier.html">Vérifier</a><a href="projet-but-1.html">Projet BUT 1</a><a href="projets.html" aria-current="page">Projets perso</a></nav></details>
+  </div>
+</header>
+<main>
+<section class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:24px">
+  <a class="back" href="projets.html">← Projets personnels</a>
+  <span class="mono label">Projet personnel · Maquettes</span>
+  <h1 class="big">Maquette <em>éclairée</em></h1>
+  <p class="lead">Deux espaces d'exposition miniatures, « Le Musée » et « Le Magasin » : modélisés, imprimés en 3D, montés à la main et éclairés par LED. Les deux circuits d'éclairage ont été testés et fonctionnent.</p>
+</section>
+
+<section class="wrap row" style="padding-bottom:96px;gap:56px;align-items:center">
+    <div class="ph" data-photo="photoMusee" style="flex:1 1 460px;min-height:440px;border-radius:28px">[ Photo du Musée ]</div>
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px;justify-content:center">
+      <span class="mono label">Maquette 01</span>
+      <h2 class="sec">Le Musée</h2>
+      <p class="muted" style="font-size:17px;line-height:1.65">Un espace d'exposition miniature : structure, murs, moulures et aménagements modélisés puis fabriqués.</p>
+      <div><div style="display:flex;gap:14px;padding:12px 0;border-top:1px solid #E2D5C1"><span class="mono label" style="letter-spacing:0;flex:0 0 120px">Conception</span><span style="font-size:15px;line-height:1.5">Modélisation 3D sur Fusion 360</span></div><div style="display:flex;gap:14px;padding:12px 0;border-top:1px solid #E2D5C1"><span class="mono label" style="letter-spacing:0;flex:0 0 120px">Fabrication</span><span style="font-size:15px;line-height:1.5">Pièces imprimées en 3D, assemblage à la main</span></div><div style="display:flex;gap:14px;padding:12px 0;border-top:1px solid #E2D5C1"><span class="mono label" style="letter-spacing:0;flex:0 0 120px">Sol</span><span style="font-size:15px;line-height:1.5">Parquet en bois découpé et fini</span></div><div style="display:flex;gap:14px;padding:12px 0;border-top:1px solid #E2D5C1"><span class="mono label" style="letter-spacing:0;flex:0 0 120px">Électronique</span><span style="font-size:15px;line-height:1.5">Éclairage LED, interrupteurs, câblage du circuit</span></div></div>
+    </div>
+</section>
+<section class="wrap row" style="padding-bottom:96px;gap:56px;align-items:center">
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px;justify-content:center">
+      <span class="mono label">Maquette 02</span>
+      <h2 class="sec">Le Magasin</h2>
+      <p class="muted" style="font-size:17px;line-height:1.65">Un magasin miniature : structure, murs et présentoirs modélisés puis fabriqués.</p>
+      <div><div style="display:flex;gap:14px;padding:12px 0;border-top:1px solid #E2D5C1"><span class="mono label" style="letter-spacing:0;flex:0 0 120px">Conception</span><span style="font-size:15px;line-height:1.5">Modélisation 3D sur Fusion 360</span></div><div style="display:flex;gap:14px;padding:12px 0;border-top:1px solid #E2D5C1"><span class="mono label" style="letter-spacing:0;flex:0 0 120px">Fabrication</span><span style="font-size:15px;line-height:1.5">Pièces imprimées en 3D, assemblage à la main</span></div><div style="display:flex;gap:14px;padding:12px 0;border-top:1px solid #E2D5C1"><span class="mono label" style="letter-spacing:0;flex:0 0 120px">Sol</span><span style="font-size:15px;line-height:1.5">Bois découpé et préparé à la main</span></div><div style="display:flex;gap:14px;padding:12px 0;border-top:1px solid #E2D5C1"><span class="mono label" style="letter-spacing:0;flex:0 0 120px">Électronique</span><span style="font-size:15px;line-height:1.5">Éclairage LED et câblage du circuit</span></div></div>
+    </div>
+    <div class="ph" data-photo="photoMagasin" style="flex:1 1 460px;min-height:440px;border-radius:28px">[ Photo du Magasin ]</div>
+</section>
+<section class="wrap row gallery" style="padding-bottom:96px;gap:20px">
+  <div class="ph" data-optional data-photo="photoDetail1" style="flex:1 1 340px;height:300px;border-radius:20px">[ Détail de l'éclairage ]</div>
+  <div class="ph" data-optional data-photo="photoDetail2" style="flex:1 1 340px;height:300px;border-radius:20px">[ Câblage ]</div>
+  <div class="ph" data-optional data-photo="photoDetail3" style="flex:1 1 340px;height:300px;border-radius:20px">[ Vue de nuit ]</div>
+</section>
+<section style="background:#6B1E2E;color:#F5EFE4">
+  <div class="wrap row" style="padding-top:80px;padding-bottom:80px;gap:48px;align-items:center">
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <span class="mono" style="color:#D9B9A0">Compétences mobilisées</span>
+      <h2 class="serif" style="font-weight:400;font-size:40px;line-height:1.15">Le souci du <em>détail</em>, à toute petite échelle.</h2>
+    </div>
+    <div class="row" style="flex:1 1 420px;min-width:0;gap:10px"><span class="pill">Fusion 360</span><span class="pill">Impression 3D</span><span class="pill">Travail du bois</span><span class="pill">Éclairage LED</span><span class="pill">Câblage</span><span class="pill">Tests de circuit</span></div>
+  </div>
+</section>
+
+<script>
+  var INFOS = {"photoMusee": "https://lh3.googleusercontent.com/d/1GF4JO_cBq9GOcnZShQQ4SODQEW2OpOj7", "photoMagasin": "https://lh3.googleusercontent.com/d/1dakF1U2nAM-by_S97zMOXPjdtvFuDcKJ", "photoDetail2": "https://lh3.googleusercontent.com/d/1e91UQgX64eumKjmyt1ltrv2NCs0mllAt"};
+  document.querySelectorAll('[data-photo]').forEach(function(el){
+    var url = INFOS[el.getAttribute('data-photo')];
+    if (url) { el.style.backgroundImage = 'url("' + url + '")'; el.classList.add('has-photo'); el.setAttribute('role','img'); el.setAttribute('aria-label', el.textContent.split('[').join('').split(']').join('').trim()); }
+    else if (el.hasAttribute('data-optional')) el.remove();
+  });
+  document.querySelectorAll('.gallery').forEach(function(g){ if (!g.children.length) g.remove(); });
+</script>
+</main>
+<footer style="background:#3A0F18;color:#E8D9CC">
+  <div class="wrap row" style="padding-top:36px;padding-bottom:36px;gap:16px;justify-content:space-between;align-items:center;font-size:14px">
+    <span class="serif" style="font-size:20px;color:#F5EFE4">Simon Boizard</span>
+    <span>BUT GEII · IUT de Rennes · 2026</span>
+    <a href="#top" style="color:#F5EFE4;text-decoration:none">Haut de page ↑</a>
+  </div>
+</footer>
+</body>
+</html>
