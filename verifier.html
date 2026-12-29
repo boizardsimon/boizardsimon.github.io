@@ -57,23 +57,33 @@
   @media (max-width:700px){ h1.big{font-size:56px} h2.sec{font-size:34px} .fact{border-left:0;padding-left:0} .panel{padding:28px} }
 </style>
 <style>
-  .topbar{position:sticky;top:0;z-index:20;background:rgba(245,239,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid #E2D5C1}
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(245,239,228,.95);backdrop-filter:blur(8px);border-bottom:1px solid #E2D5C1}
   .navrow{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#2A1A1C;font-size:20px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#2A1A1C;font-size:20px;flex:none}
   .mono-logo{width:40px;height:40px;border-radius:50%;background:#6B1E2E;color:#F5EFE4;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-style:italic;font-size:17px}
-  .links{display:flex;gap:6px;flex-wrap:wrap}
-  .links a,.burger nav a{text-decoration:none;color:#2A1A1C;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px}
-  .links a:hover,.burger nav a:hover{background:#F0E4D3;color:#6B1E2E}
-  .links a[aria-current],.burger nav a[aria-current]{background:#6B1E2E;color:#F5EFE4}
+  .links{display:flex;gap:4px;align-items:center}
+  .links>a,.dd>summary{text-decoration:none;color:#2A1A1C;font-weight:600;font-size:15px;padding:10px 14px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;list-style:none;white-space:nowrap}
+  .dd>summary::-webkit-details-marker{display:none}
+  .links>a:hover,.dd>summary:hover,.dd[open]>summary{background:#F0E4D3;color:#6B1E2E}
+  .links>a[aria-current],.dd>summary.on{background:#6B1E2E;color:#F5EFE4}
+  .dd{position:relative}
+  .dd[open]>summary svg{transform:rotate(180deg)}
+  .dd .menu{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;background:#FBF7F0;border:1px solid #E2D5C1;border-radius:18px;padding:8px;display:flex;flex-direction:column;box-shadow:0 18px 40px -18px rgba(58,15,24,.35)}
+  .dd .menu a,.burger nav a{text-decoration:none;color:#2A1A1C;font-weight:600;font-size:15px;padding:11px 14px;border-radius:12px}
+  .dd .menu a:hover,.burger nav a:hover{background:#F0E4D3;color:#6B1E2E}
+  .dd .menu a[aria-current],.burger nav a[aria-current]{background:#6B1E2E;color:#F5EFE4}
   .burger{display:none;position:relative}
   .burger summary{list-style:none;cursor:pointer;width:46px;height:46px;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:#F0E4D3}
   .burger summary::-webkit-details-marker{display:none}
   .burger summary span{width:20px;height:2px;background:#6B1E2E;border-radius:2px}
-  .burger nav{position:absolute;right:0;top:54px;background:#FBF7F0;border:1px solid #E2D5C1;border-radius:18px;padding:10px;display:flex;flex-direction:column;min-width:220px;box-shadow:0 18px 40px -18px rgba(58,15,24,.35)}
+  .burger nav{position:absolute;right:0;top:54px;background:#FBF7F0;border:1px solid #E2D5C1;border-radius:18px;padding:10px;display:flex;flex-direction:column;width:min(300px,calc(100vw - 40px));max-height:calc(100vh - 100px);overflow-y:auto;box-shadow:0 18px 40px -18px rgba(58,15,24,.35)}
+  .mgroup{display:flex;flex-direction:column;border-top:1px solid #E2D5C1;margin-top:6px;padding-top:6px}
+  .mlabel{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6B1E2E;padding:8px 14px 4px}
+  .mgroup a{padding-left:22px!important}
   a.card{text-decoration:none}
   .card .go{font-weight:600;color:#6B1E2E;display:flex;align-items:center;gap:8px;margin-top:4px}
   .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;color:#6B1E2E}
-  @media(max-width:900px){.links{display:none}.burger{display:block}}
+  @media(max-width:960px){.links{display:none}.burger{display:block}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -81,10 +91,18 @@
 <header class="topbar">
   <div class="wrap navrow">
     <a class="brand" href="index.html"><span class="mono-logo">SB</span><span class="serif">Simon Boizard</span></a>
-    <nav class="links" aria-label="Menu principal"><a href="index.html">Accueil</a><a href="cv.html">Mon CV</a><a href="concevoir.html">Concevoir</a><a href="verifier.html" aria-current="page">Vérifier</a><a href="projet-but-1.html">Projet BUT 1</a><a href="projets.html">Projets perso</a></nav>
-    <details class="burger"><summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary><nav aria-label="Menu mobile"><a href="index.html">Accueil</a><a href="cv.html">Mon CV</a><a href="concevoir.html">Concevoir</a><a href="verifier.html" aria-current="page">Vérifier</a><a href="projet-but-1.html">Projet BUT 1</a><a href="projets.html">Projets perso</a></nav></details>
+    <nav class="links" aria-label="Menu principal"><a href="index.html">Accueil</a><a href="cv.html">Mon CV</a><details class="dd"><summary class="on">Compétences <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu"><a href="concevoir.html">Concevoir</a><a href="verifier.html" aria-current="page">Vérifier</a></div></details><details class="dd"><summary>Projet BUT 1 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu"><a href="projet-but-1.html">Présentation</a><a href="variateur.html">Variateur de lumière</a></div></details><details class="dd"><summary>Projets perso <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu"><a href="projets.html">Tous les projets</a><a href="wall-e.html">Wall-E</a><a href="bibliotheque.html">Bibliothèque éclairée</a><a href="maquettes.html">Maquette éclairée</a><a href="realisation-artistique.html">Réalisation artistique</a><a href="nuancier.html">Nuancier</a></div></details></nav>
+    <details class="burger"><summary aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary><nav aria-label="Menu mobile"><a href="index.html">Accueil</a><a href="cv.html">Mon CV</a><div class="mgroup"><span class="mlabel">Compétences</span><a href="concevoir.html">Concevoir</a><a href="verifier.html" aria-current="page">Vérifier</a></div><div class="mgroup"><span class="mlabel">Projet BUT 1</span><a href="projet-but-1.html">Présentation</a><a href="variateur.html">Variateur de lumière</a></div><div class="mgroup"><span class="mlabel">Projets perso</span><a href="projets.html">Tous les projets</a><a href="wall-e.html">Wall-E</a><a href="bibliotheque.html">Bibliothèque éclairée</a><a href="maquettes.html">Maquette éclairée</a><a href="realisation-artistique.html">Réalisation artistique</a><a href="nuancier.html">Nuancier</a></div></nav></details>
   </div>
 </header>
+<script>
+{
+  const dds=document.querySelectorAll('.dd');
+  dds.forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) dds.forEach(o=>{ if(o!==d) o.open=false; }); }));
+  document.addEventListener('click',e=>{ dds.forEach(d=>{ if(!d.contains(e.target)) d.open=false; }); const b=document.querySelector('.burger'); if(b && !b.contains(e.target)) b.open=false; });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ dds.forEach(d=>d.open=false); const b=document.querySelector('.burger'); if(b) b.open=false; } });
+}
+</script>
 <main>
 <section class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-direction:column;gap:24px">
   
